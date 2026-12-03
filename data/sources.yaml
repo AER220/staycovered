@@ -35,6 +35,7 @@ sources:
     date: "2026-11-16"
     format: html
     language: en
+    local_path: data/raw/stay-covered.html
 
   - id: nydoh-medicaid-update-sep26
     title: "NY Medicaid Update, September 2026"
@@ -51,6 +52,7 @@ sources:
     publisher: NY DOH
     format: html
     language: en
+    local_path: data/raw/how-renew-your-health-insurance.html
 
   - id: nysoh-fact-sheet-es
     title: "NY State of Health, Changes to Medicaid Coverage Fact Sheet (Spanish), July 2026"
@@ -67,3 +69,4 @@ sources:
     publisher: eCFR
     format: html
     language: en
+    local_path: data/raw/42-cfr-435-916.html

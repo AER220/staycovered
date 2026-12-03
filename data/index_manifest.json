@@ -1,0 +1,40 @@
+{
+  "date_built": "2026-12-03T02:09:34.906973+00:00",
+  "embed_model": "ibm-granite/granite-embedding-278m-multilingual",
+  "chroma_collection": "staycovered",
+  "total_chunks": 725,
+  "sources": [
+    {
+      "source_id": "hr1-pl119-21-medicaid",
+      "chunk_count": 23
+    },
+    {
+      "source_id": "cms-ifc-2454",
+      "chunk_count": 556
+    },
+    {
+      "source_id": "cms-community-engagement-guidance",
+      "chunk_count": 7
+    },
+    {
+      "source_id": "nydoh-work-requirement",
+      "chunk_count": 41
+    },
+    {
+      "source_id": "nydoh-medicaid-update-sep26",
+      "chunk_count": 43
+    },
+    {
+      "source_id": "nystateofhealth-renewal",
+      "chunk_count": 30
+    },
+    {
+      "source_id": "nysoh-fact-sheet-es",
+      "chunk_count": 5
+    },
+    {
+      "source_id": "42-cfr-435-916",
+      "chunk_count": 20
+    }
+  ]
+}

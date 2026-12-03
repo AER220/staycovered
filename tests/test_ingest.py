@@ -119,11 +119,15 @@ class TestLoadSources:
         for s in pdf_sources:
             assert s.local_path is not None, f"{s.id} PDF should have local_path"
 
-    def test_html_no_local_path(self) -> None:
+    def test_html_local_path_exists(self) -> None:
         sources = load_sources(SOURCES_YAML)
         html_sources = [s for s in sources if s.format == "html"]
+        assert html_sources, "expected at least one HTML source"
+        repo_root = SOURCES_YAML.parent.parent
         for s in html_sources:
-            assert s.local_path is None, f"{s.id} HTML should not have local_path"
+            assert s.local_path is not None, f"{s.id} HTML should have local_path for offline ingest"
+            path = repo_root / s.local_path
+            assert path.exists(), f"{s.id} local_path does not exist: {s.local_path}"
 
     def test_hr1_has_notes(self) -> None:
         sources = load_sources(SOURCES_YAML)
