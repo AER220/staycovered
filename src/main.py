@@ -7,7 +7,7 @@ import textwrap
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -45,8 +45,14 @@ app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 
 
 @app.get("/", include_in_schema=False)
-async def root() -> JSONResponse:
+async def root() -> FileResponse:
     """Serve the single-page shell."""
+    return FileResponse(_STATIC_DIR / "index.html", media_type="text/html")
+
+
+@app.get("/health")
+async def health() -> JSONResponse:
+    """Return service health and active LLM provider."""
     return JSONResponse({"status": "ok", "provider": settings.LLM_PROVIDER})
 
 
