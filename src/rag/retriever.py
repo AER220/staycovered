@@ -30,7 +30,8 @@ _COLLECTION_NAME = "staycovered"
 _SPANISH_SOURCE_ID = "nysoh-fact-sheet-es"
 
 # Simple heuristics to detect Spanish queries without an NLP dependency.
-_ES_STOPWORDS = frozenset(
+# Only function/grammar words — no content words shared with English.
+_ES_FUNCTION_WORDS = frozenset(
     [
         "qué",
         "que",
@@ -50,13 +51,6 @@ _ES_STOPWORDS = frozenset(
         "tengo",
         "puedo",
         "debo",
-        "trabajo",
-        "horas",
-        "medicaid",
-        "cobertura",
-        "requisito",
-        "exención",
-        "renovar",
         "para",
         "con",
         "sin",
@@ -72,16 +66,25 @@ _ES_STOPWORDS = frozenset(
         "mis",
         "más",
         "también",
-        "años",
-        "mes",
     ]
 )
 
+# Unicode characters that unambiguously signal Spanish.
+_ES_UNICODE_CHARS = frozenset("¿¡ñÑáéíóúüÁÉÍÓÚÜ")
+
 
 def _is_spanish(text: str) -> bool:
-    """Return True if the text appears to be Spanish."""
-    tokens = set(text.lower().split())
-    return bool(tokens & _ES_STOPWORDS)
+    """Return True if the text appears to be Spanish.
+
+    Triggers on:
+    * any character in ``_ES_UNICODE_CHARS`` (¿, ñ, accented vowels), OR
+    * at least 2 tokens matching the function-word list.
+    """
+    if any(ch in _ES_UNICODE_CHARS for ch in text):
+        return True
+    tokens = text.lower().split()
+    matches = sum(1 for t in tokens if t in _ES_FUNCTION_WORDS)
+    return matches >= 2
 
 
 @dataclass

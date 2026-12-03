@@ -93,11 +93,20 @@ class TestIsSpanish:
     def test_spanish_question_is_true(self) -> None:
         assert _is_spanish("¿Necesito trabajar 80 horas para mantener mi cobertura?")
 
-    def test_spanish_keyword_alone(self) -> None:
-        assert _is_spanish("horas")
+    def test_spanish_function_word_pair(self) -> None:
+        # Two function words alone should be enough (no Unicode marker needed).
+        assert _is_spanish("necesito para")
 
     def test_empty_string_is_false(self) -> None:
         assert not _is_spanish("")
+
+    def test_english_medicaid_hours_is_false(self) -> None:
+        # Content words removed from the list must not trigger detection.
+        assert not _is_spanish("Do I need 80 hours a month to keep my Medicaid?")
+
+    def test_spanish_unicode_marker_is_true(self) -> None:
+        """Sentence with ¿ must be detected as Spanish regardless of other words."""
+        assert _is_spanish("¿Cuántas horas necesito para mi Medicaid?")
 
 
 # ---------------------------------------------------------------------------
