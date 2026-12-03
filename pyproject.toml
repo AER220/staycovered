@@ -17,6 +17,7 @@ dependencies = [
     "chromadb>=0.5",
     "docling>=2.0",
     "ibm-watsonx-ai>=1.1",
+    "sentence-transformers>=6.3.0",
 ]
 
 [project.optional-dependencies]
