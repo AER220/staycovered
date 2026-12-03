@@ -150,6 +150,7 @@ class TestCheckGroundedness:
             result = check_groundedness(
                 "Members must complete 80 hours per month. [SOURCE:cms-ifc-2454]",
                 _SAMPLE_CHUNKS,
+                question="How many hours per month do I need?",
             )
 
         assert result.passed is True
@@ -167,6 +168,7 @@ class TestCheckGroundedness:
             result = check_groundedness(
                 "Members need to work 120 hours a month AND pay a fee.",
                 _SAMPLE_CHUNKS,
+                question="How many hours per month do I need?",
             )
 
         assert result.passed is False
@@ -358,9 +360,9 @@ class TestChatEndpointGuardian:
     # ------------------------------------------------------------------ #
     # Scenario 4: watsonx down — guardian_skipped=True, answer returned   #
     # ------------------------------------------------------------------ #
-    def test_watsonx_down_sets_guardian_skipped(self, client) -> None:
-        """When watsonx is unreachable, guardian checks are skipped, the
-        answer is still returned, and guardian_skipped=True."""
+    def test_watsonx_down_sets_guardian_skipped_and_passed_false(self, client) -> None:
+        """When watsonx is unreachable, guardian checks are skipped,
+        guardian_skipped=True, guardian_passed=False, but answer still returned."""
         with (
             _mock_guardian_harm(passed=True, skipped=True),
             _mock_retrieve(_SAMPLE_CHUNKS),
@@ -373,7 +375,47 @@ class TestChatEndpointGuardian:
         body = resp.json()
         assert resp.status_code == 200
         assert body["guardian_skipped"] is True
+        # A1: skipped checks → guardian_passed=False
+        assert body["guardian_passed"] is False
         assert "80 hours" in body["answer"]
+
+    def test_groundedness_skipped_sets_guardian_passed_false(self, client) -> None:
+        """If only groundedness is skipped (harm and relevance run fine),
+        guardian_passed must still be False."""
+        with (
+            _mock_guardian_harm(passed=True, skipped=False),
+            _mock_retrieve(_SAMPLE_CHUNKS),
+            _mock_generate("You need 80 hours per month. [SOURCE:cms-ifc-2454]"),
+            _mock_guardian_ground(passed=True, skipped=True),
+            _mock_guardian_relevance(passed=True, skipped=False),
+        ):
+            resp = client.post("/api/chat", json={"question": "hours?", "lang": "en"})
+
+        body = resp.json()
+        assert resp.status_code == 200
+        assert body["guardian_skipped"] is True
+        assert body["guardian_passed"] is False, (
+            "Skipped groundedness check must set guardian_passed=False"
+        )
+
+    def test_relevance_skipped_sets_guardian_passed_false(self, client) -> None:
+        """If only relevance is skipped (harm and groundedness run fine),
+        guardian_passed must still be False."""
+        with (
+            _mock_guardian_harm(passed=True, skipped=False),
+            _mock_retrieve(_SAMPLE_CHUNKS),
+            _mock_generate("You need 80 hours per month. [SOURCE:cms-ifc-2454]"),
+            _mock_guardian_ground(passed=True, skipped=False),
+            _mock_guardian_relevance(passed=True, skipped=True),
+        ):
+            resp = client.post("/api/chat", json={"question": "hours?", "lang": "en"})
+
+        body = resp.json()
+        assert resp.status_code == 200
+        assert body["guardian_skipped"] is True
+        assert body["guardian_passed"] is False, (
+            "Skipped relevance check must set guardian_passed=False"
+        )
 
     # ------------------------------------------------------------------ #
     # Scenario 5 (demo): hallucinated rule caught by groundedness          #
@@ -459,7 +501,9 @@ class TestGuardianWatsonxDown:
             mc.post.side_effect = httpx.HTTPStatusError(
                 "503", request=req, response=httpx.Response(503, request=req)
             )
-            result = check_groundedness("some answer", _SAMPLE_CHUNKS)
+            result = check_groundedness(
+                "some answer", _SAMPLE_CHUNKS, question="How many hours?"
+            )
 
         assert result.passed is True
         assert result.skipped is True

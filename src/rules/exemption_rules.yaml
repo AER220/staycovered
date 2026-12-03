@@ -1,0 +1,587 @@
+# src/rules/exemption_rules.yaml
+#
+# Exemption categories for the NY Medicaid 2027 work requirements.
+#
+# Every category is sourced from one or more of:
+#   plaw-119-21     — Public Law 119-21 (H.R. 1), Sec. 71119, signed July 4, 2025.
+#                     §1902(xx) of the Social Security Act as added by Sec. 71119.
+#   cms-ifc-2454    — CMS Interim Final Rule implementing §1902(xx), 2026.
+#   nysoh-stay-covered — NY State of Health "Changes to Medicaid Coverage"
+#                        (info.nystateofhealth.ny.gov/stay-covered,
+#                         published November 16, 2026). The page lists exactly
+#                         which groups are exempt under NY's implementation.
+#
+# NOT included (no source support):
+#   domestic_violence — not a specified excluded individual under §1902(xx)(9)(A)(ii).
+#   student           — enrolling at least half-time is a qualifying *activity*
+#                       under §1902(xx)(2)(D), 139 Stat. 307; it is not an exemption.
+#   short-term hardship — optional State exception under §1902(xx)(3)(B); not exempt.
+#
+# "I'm not sure" is a valid answer for every question.
+# "not_sure" is NEVER treated as "yes".
+# Any not_sure answer is recorded and the result tells the user to ask
+# a navigator about those specific questions.
+
+version: "1.2"
+
+not_exempt_note_en: >
+  Note: being enrolled in an educational program at least half-time
+  can count as meeting the monthly 80-hour requirement — it is not
+  an exemption from the requirement. (PL 119-21 §1902(xx)(2)(D),
+  139 Stat. 307.)
+
+not_exempt_note_es: >
+  Nota: estar inscrito/a en un programa educativo al menos a medio tiempo
+  puede contar para cumplir el requisito mensual de 80 horas — no es
+  una exención del requisito. (PL 119-21 §1902(xx)(2)(D),
+  139 Stat. 307.)
+
+categories:
+
+  - id: pregnant
+    question_en: >
+      Are you currently pregnant, or were you pregnant in the last 12 months
+      (including during a postpartum period)?
+    question_es: >
+      ¿Está embarazada actualmente, o estuvo embarazada en los últimos
+      12 meses (incluyendo el período posparto)?
+    exempt: true
+    explanation_en: >
+      Pregnant people, and people who were pregnant in the last 12 months,
+      are not required to meet the work requirement. NY State of Health
+      lists "Pregnant, or were pregnant in the last 12 months" as an
+      exception to the rule.
+    explanation_es: >
+      Las personas embarazadas, y quienes estuvieron embarazadas en los
+      últimos 12 meses, no están obligadas a cumplir el requisito de trabajo.
+      NY State of Health indica que "embarazada, o estuvo embarazada en los
+      últimos 12 meses" es una excepción a la regla.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation
+      from a doctor or midwife confirming your pregnancy or recent birth
+      is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta documentación de un
+      médico o partera que confirme su embarazo o parto reciente.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(IX), 139 Stat. 313"
+      page: "139 Stat. 313"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: under_19
+    question_en: >
+      Are you 18 years old or younger?
+    question_es: >
+      ¿Tiene 18 años o menos?
+    exempt: true
+    explanation_en: >
+      People who are 18 years old or younger are not required to meet the
+      work requirement. The mandatory exception at §1902(xx)(3)(A)(i)(II)(aa)
+      covers individuals under the age of 19 for any month in which that
+      condition applies. NY State of Health also lists "18 years old or
+      younger" as an exception.
+    explanation_es: >
+      Las personas de 18 años o menos no están obligadas a cumplir el
+      requisito de trabajo. La excepción obligatoria en §1902(xx)(3)(A)(i)(II)(aa)
+      cubre a quienes tienen menos de 19 años. NY State of Health también
+      indica que "18 años o menos" es una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Proof of age
+      such as a birth certificate, state ID, or passport is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta prueba de edad como
+      acta de nacimiento, identificación estatal o pasaporte.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(3)(A)(i)(II)(aa), 139 Stat. 308"
+      page: "139 Stat. 308"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: age_65_or_older
+    question_en: >
+      Are you 65 years old or older?
+    question_es: >
+      ¿Tiene 65 años o más?
+    exempt: true
+    explanation_en: >
+      People who are 65 years old or older are not required to meet the
+      work requirement. The requirement applies only to adults ages 19–64.
+      NY State of Health lists "65 years old or older" as an exception.
+    explanation_es: >
+      Las personas de 65 años o más no están obligadas a cumplir el
+      requisito de trabajo. El requisito se aplica solo a adultos de 19 a 64 años.
+      NY State of Health indica que "65 años o más" es una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Proof of age
+      such as a birth certificate, state ID, or passport is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta prueba de edad como
+      acta de nacimiento, identificación estatal o pasaporte.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(i)(II)(bb), 139 Stat. 311-312"
+      page: "139 Stat. 311-312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: medically_frail
+    question_en: >
+      Do any of these describe you?
+      You are blind or disabled.
+      You have a substance use disorder.
+      You have a disabling mental disorder.
+      You have a physical, intellectual, or developmental disability that
+      significantly limits daily activities.
+      You have a serious or complex medical condition.
+      You are enrolled in Medicaid with a disability.
+      You have a physical health, mental health, addiction, or substance use
+      condition that makes it hard to work.
+    question_es: >
+      ¿Alguna de estas situaciones le describe?
+      Es ciego/a o tiene una discapacidad.
+      Tiene un trastorno por uso de sustancias.
+      Tiene un trastorno mental discapacitante.
+      Tiene una discapacidad física, intelectual o del desarrollo que limita
+      significativamente sus actividades diarias.
+      Tiene una condición médica grave o compleja.
+      Está inscrito/a en Medicaid con una discapacidad.
+      Tiene una condición de salud física, mental, adicción o uso de
+      sustancias que dificulta trabajar.
+    exempt: true
+    explanation_en: >
+      People who are medically frail or have special medical needs are not
+      required to meet the work requirement. The five statutory groups are:
+      (1) blind or disabled (as defined for SSI/SSDI); (2) substance use
+      disorder; (3) disabling mental disorder; (4) physical, intellectual, or
+      developmental disability that significantly limits daily activities;
+      (5) serious or complex medical condition. NY State of Health also lists
+      people enrolled in Medicaid with a disability, and people with a
+      physical health, mental health, addiction, or substance use condition
+      that makes it hard to work.
+    explanation_es: >
+      Las personas que son médicamente frágiles o tienen necesidades médicas
+      especiales no están obligadas a cumplir el requisito de trabajo. Los
+      cinco grupos establecidos en la ley son: (1) ciego/a o con discapacidad
+      (según las reglas de SSI/SSDI); (2) trastorno por uso de sustancias;
+      (3) trastorno mental discapacitante; (4) discapacidad física, intelectual
+      o del desarrollo que limita significativamente las actividades diarias;
+      (5) condición médica grave o compleja. NY State of Health también incluye
+      a personas inscritas en Medicaid con una discapacidad, y a personas con
+      una condición de salud física, mental, adicción o uso de sustancias que
+      dificulta trabajar.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation
+      from a licensed medical or mental health professional describing your
+      condition is typically required.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se requiere documentación de un
+      profesional médico o de salud mental con licencia.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(V), 139 Stat. 312-313"
+      page: "139 Stat. 312-313"
+    source_2:
+      source_id: cms-ifc-2454
+      section: >
+        CMS IFC definition of medically frail, 42 CFR 435.554(c)(5)
+        (five statutory groups), 2026
+      page: "42 CFR 435.554(c)(5)"
+    source_3:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: medicare_a_or_b
+    question_en: >
+      Are you entitled to Medicare Part A, or are you enrolled in
+      Medicare Part A or Medicare Part B?
+    question_es: >
+      ¿Tiene derecho a Medicare Parte A, o está inscrito/a en
+      Medicare Parte A o Medicare Parte B?
+    exempt: true
+    explanation_en: >
+      People who are entitled to, or enrolled in, Medicare Part A, or
+      enrolled in Medicare Part B, are not required to meet the work
+      requirement. NY State of Health lists "Entitled to, or enrolled in
+      Medicare Part A or enrolled in Part B" as an exception.
+    explanation_es: >
+      Las personas con derecho a Medicare Parte A, o inscritas en
+      Medicare Parte A o Parte B, no están obligadas a cumplir el
+      requisito de trabajo. NY State of Health indica que estar
+      "con derecho a, o inscrito/a en Medicare Parte A o Parte B"
+      es una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Your Medicare
+      card or a letter from Social Security showing your Medicare
+      enrollment is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta su tarjeta de
+      Medicare o una carta del Seguro Social que muestre su inscripción.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(3)(A)(i)(II)(bb), 139 Stat. 308"
+      page: "139 Stat. 308"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: tribal_member
+    question_en: >
+      Are you an American Indian or Alaska Native, an Urban Indian,
+      a California Indian, or has the Indian Health Service determined
+      you are eligible as an Indian?
+    question_es: >
+      ¿Es usted indígena americano/a o nativo/a de Alaska, un/a indígena
+      urbano/a, un/a indígena de California, o el Servicio de Salud Indígena
+      ha determinado que usted es elegible como indígena?
+    exempt: true
+    explanation_en: >
+      American Indians and Alaska Natives are not required to meet the
+      work requirement. The law excludes: (aa) an Indian or Urban Indian
+      as defined in the Indian Health Care Improvement Act; (bb) a
+      California Indian; or (cc) an individual otherwise determined to be
+      eligible for the Indian Health Service. NY State of Health lists
+      "American Indian or Alaska Native" as an exception.
+    explanation_es: >
+      Los indígenas americanos y nativos de Alaska no están obligados a
+      cumplir el requisito de trabajo. La ley excluye: (aa) un/a indígena
+      o indígena urbano/a según la Ley de Mejora de Atención de Salud
+      Indígena; (bb) un/a indígena de California; o (cc) una persona
+      determinada elegible para el Servicio de Salud Indígena.
+      NY State of Health indica que ser "indígena americano o nativo de
+      Alaska" es una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Tribal enrollment
+      card, Certificate of Degree of Indian Blood (CDIB), or documentation
+      of Indian Health Service eligibility is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta tarjeta de inscripción
+      tribal, Certificado de Grado de Sangre Indígena (CDIB), o documentación
+      de elegibilidad para el Servicio de Salud Indígena.
+    source:
+      source_id: plaw-119-21
+      section: >
+        PL 119-21 §1902(xx)(9)(A)(ii)(II)(aa)-(cc), 139 Stat. 312
+      page: "139 Stat. 312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: caregiver_child_or_disabled
+    question_en: >
+      Are you a parent, guardian, caretaker relative, or family caregiver
+      for a child under 14, OR for a person with a disability?
+    question_es: >
+      ¿Es usted padre/madre, tutor/a, pariente cuidador/a, o cuidador/a
+      familiar de un niño/a menor de 14 años, O de una persona con
+      discapacidad?
+    exempt: true
+    explanation_en: >
+      A parent, guardian, caretaker relative, or family caregiver of a
+      dependent child 13 years old and under (child under 14), or of a
+      person with a disability, is not required to meet the work requirement.
+      NY State of Health uses the phrase "a child under 14."
+    explanation_es: >
+      Un padre, madre, tutor/a, pariente cuidador/a, o cuidador/a familiar
+      de un niño/a dependiente de 13 años o menos (menor de 14), o de una
+      persona con discapacidad, no está obligado/a a cumplir el requisito
+      de trabajo. NY State of Health usa la frase "un niño/a menor de 14."
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documents such
+      as a birth certificate, custody order, or a letter from a doctor for
+      the person with a disability are typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta un acta de nacimiento,
+      orden de custodia, o carta del médico de la persona con discapacidad.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(III), 139 Stat. 312"
+      page: "139 Stat. 312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: vet_total_disability
+    question_en: >
+      Are you a veteran with a disability rated as total?
+    question_es: >
+      ¿Es usted un/a veterano/a con una discapacidad calificada como total?
+    exempt: true
+    explanation_en: >
+      A veteran with a disability rated as total is not required to meet
+      the work requirement. NY State of Health lists "a veteran with a
+      total disability" as an exception.
+    explanation_es: >
+      Un/a veterano/a con una discapacidad calificada como total no está
+      obligado/a a cumplir el requisito de trabajo. NY State of Health
+      indica que "un/a veterano/a con una discapacidad total" es una
+      excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Your VA disability
+      rating letter showing a total (100%) rating from the Department of
+      Veterans Affairs is typically required.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se requiere la carta del
+      Departamento de Asuntos de Veteranos que muestre una calificación
+      de discapacidad total.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(IV), 139 Stat. 312"
+      page: "139 Stat. 312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: snap_work
+    question_en: >
+      Are you in a SNAP (food stamps) household AND subject to SNAP
+      work requirements?
+    question_es: >
+      ¿Está en un hogar que recibe SNAP (cupones de alimentos) Y está
+      sujeto/a a los requisitos de trabajo de SNAP?
+    exempt: true
+    explanation_en: >
+      A person who is in a SNAP household and is subject to SNAP work
+      requirements is not required to separately meet the Medicaid work
+      requirement. Having SNAP alone is not enough — you must also be
+      subject to SNAP work requirements. NY State of Health lists
+      "In a Supplemental Nutrition Assistance Program (SNAP) household,
+      and subject to SNAP work requirements" as an exception.
+    explanation_es: >
+      Una persona que está en un hogar con SNAP y está sujeta a los
+      requisitos de trabajo de SNAP no está obligada a cumplir
+      separadamente el requisito de trabajo de Medicaid. Tener SNAP
+      solo no es suficiente — también debe estar sujeto/a a los
+      requisitos de trabajo de SNAP. NY State of Health indica esta
+      condición como una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation
+      showing your SNAP enrollment and that you are subject to SNAP work
+      requirements may be needed.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Es posible que necesite documentación de
+      su inscripción en SNAP y de que está sujeto/a a sus requisitos de
+      trabajo.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(VI)(bb), 139 Stat. 312"
+      page: "139 Stat. 312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: pa_ca_work
+    question_en: >
+      Are you receiving Public Assistance (PA) or Cash Assistance (CA),
+      AND do you have a child under 18 (or under 19 and in school) on your
+      PA/CA case, AND are you meeting your PA/CA work requirements?
+    question_es: >
+      ¿Recibe Asistencia Pública (PA) o Asistencia en Efectivo (CA),
+      Y tiene un niño/a menor de 18 años (o menor de 19 y en la escuela)
+      incluido/a en su caso de PA/CA, Y está cumpliendo los requisitos de
+      trabajo de PA/CA?
+    exempt: true
+    explanation_en: >
+      A person receiving PA/CA who has a child under 18 (or under 19 and in
+      school) on their PA case and who is meeting PA/CA work requirements is
+      not required to separately meet the Medicaid work requirement. All
+      three conditions must be met. NY State of Health lists this combination
+      as an exception.
+    explanation_es: >
+      Una persona que recibe PA/CA, tiene un niño/a menor de 18 años (o
+      menor de 19 y en la escuela) en su caso de PA, y está cumpliendo los
+      requisitos de trabajo de PA/CA, no está obligada a cumplir
+      separadamente el requisito de trabajo de Medicaid. Las tres condiciones
+      deben cumplirse. NY State of Health indica esta combinación como una
+      excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation of
+      PA/CA enrollment, the child's information, and evidence of meeting
+      PA/CA work requirements may be needed.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Es posible que necesite documentación de
+      su inscripción en PA/CA, información del niño/a, y evidencia de
+      cumplimiento de los requisitos de trabajo de PA/CA.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(VI)(aa) (SSA section 407), 139 Stat. 312"
+      page: "139 Stat. 312"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: substance_treatment
+    question_en: >
+      Are you currently getting treatment or help for a drug or alcohol
+      addiction or substance use disorder?
+    question_es: >
+      ¿Está recibiendo actualmente tratamiento o ayuda para una adicción
+      a drogas o alcohol, o un trastorno por uso de sustancias?
+    exempt: true
+    explanation_en: >
+      People who are currently participating in a drug or alcohol addiction
+      treatment and rehabilitation program are not required to meet the work
+      requirement while they are in treatment. NY State of Health lists
+      "Getting treatment or help for a drug or alcohol addiction or substance
+      use disorder" as an exception.
+    explanation_es: >
+      Las personas que participan actualmente en un programa de tratamiento
+      y rehabilitación por adicción a drogas o alcohol no están obligadas a
+      cumplir el requisito de trabajo mientras están en tratamiento.
+      NY State of Health indica "recibiendo tratamiento por adicción a drogas
+      o alcohol" como una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. An enrollment
+      letter or documentation from your treatment program is typically accepted.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Generalmente se acepta una carta de
+      inscripción o documentación de su programa de tratamiento.
+    source:
+      source_id: plaw-119-21
+      section: "PL 119-21 §1902(xx)(9)(A)(ii)(VII), 139 Stat. 313"
+      page: "139 Stat. 313"
+    source_2:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: inmate_or_released
+    question_en: >
+      Are you currently in jail or prison, OR were you released from jail
+      or prison in the last 3 months?
+    question_es: >
+      ¿Está actualmente en la cárcel o prisión, O fue liberado/a de la
+      cárcel o prisión en los últimos 3 meses?
+    exempt: true
+    explanation_en: >
+      A person who is currently an inmate of a public institution is a
+      specified excluded individual under §1902(xx)(9)(A)(ii)(VIII).
+      In addition, the mandatory exception at §1902(xx)(3)(A)(ii) covers
+      any month in which an individual was an inmate at any point during the
+      3-month period ending on the first day of that month — meaning release
+      within the last 3 months also qualifies. NY State of Health lists
+      "Currently in jail or prison, or released in the last 3 months" as
+      an exception.
+    explanation_es: >
+      Una persona que actualmente está recluida en una institución pública
+      es un individuo excluido específico bajo §1902(xx)(9)(A)(ii)(VIII).
+      Además, la excepción obligatoria en §1902(xx)(3)(A)(ii) cubre cualquier
+      mes en que el individuo fue recluso en algún momento durante los
+      3 meses anteriores — lo que significa que la liberación en los últimos
+      3 meses también califica. NY State of Health indica "actualmente en la
+      cárcel o prisión, o liberado en los últimos 3 meses" como una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation of
+      incarceration or release date (such as a release letter) may be needed.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Es posible que necesite documentación del
+      encarcelamiento o la fecha de liberación (como una carta de liberación).
+    source:
+      source_id: plaw-119-21
+      section: >
+        PL 119-21 §1902(xx)(9)(A)(ii)(VIII) (current inmate), 139 Stat. 312;
+        §1902(xx)(3)(A)(ii) (3-month post-release period), 139 Stat. 308
+      page: "139 Stat. 308, 312"
+    source_2:
+      source_id: cms-ifc-2454
+      section: "CMS IFC implementing §1902(xx), 2026"
+      page: "CMS IFC 2026"
+    source_3:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: currently_in_foster_care
+    question_en: >
+      Are you currently in foster care?
+    question_es: >
+      ¿Está actualmente en cuidado de crianza (foster care)?
+    exempt: true
+    explanation_en: >
+      A person who is currently in foster care is not required to meet the
+      work requirement. NY State of Health lists "Currently in foster care"
+      as an exception.
+    explanation_es: >
+      Una persona que está actualmente en cuidado de crianza (foster care)
+      no está obligada a cumplir el requisito de trabajo. NY State of Health
+      indica "actualmente en cuidado de crianza" como una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan.
+    source:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"
+
+  - id: aged_out_foster_under_26
+    question_en: >
+      Are you under 26 years old AND did you age out of foster care?
+    question_es: >
+      ¿Tiene menos de 26 años Y salió del sistema de cuidado de crianza
+      (foster care) al cumplir la mayoría de edad?
+    exempt: true
+    explanation_en: >
+      A person who is under 26 and aged out of foster care is not required
+      to meet the work requirement. This group is covered as "formerly in
+      foster care" under SSA §1902(a)(10)(A)(i)(IX), which the statute
+      incorporates by reference as a specified excluded individual under
+      §1902(xx)(9)(A)(ii)(I). NY State of Health lists "Under 26 and aged
+      out of foster care" as an exception.
+    explanation_es: >
+      Una persona menor de 26 años que salió del sistema de cuidado de
+      crianza al cumplir la mayoría de edad no está obligada a cumplir el
+      requisito de trabajo. Este grupo está cubierto como "anteriormente en
+      cuidado de crianza" bajo SSA §1902(a)(10)(A)(i)(IX), que el estatuto
+      incorpora por referencia como individuo excluido especificado bajo
+      §1902(xx)(9)(A)(ii)(I). NY State of Health indica "menor de 26 y
+      que salió del cuidado de crianza" como una excepción.
+    what_to_bring_en: >
+      Ask your county or a navigator what proof they need. Documentation of
+      your age and your former foster care status may be needed.
+    what_to_bring_es: >
+      Pregúntele a su condado o a un asistente de inscripción (navigator)
+      qué documentos necesitan. Es posible que necesite documentación de
+      su edad y su estado anterior en cuidado de crianza.
+    source:
+      source_id: plaw-119-21
+      section: >
+        PL 119-21 §1902(xx)(9)(A)(ii)(I) (via SSA §1902(a)(10)(A)(i)(IX)),
+        139 Stat. 312
+      page: "139 Stat. 312"
+    source_2:
+      source_id: cms-ifc-2454
+      section: "CMS IFC implementing §1902(xx) (former foster care children), 2026"
+      page: "CMS IFC 2026"
+    source_3:
+      source_id: nysoh-stay-covered
+      section: "NY State of Health 'Changes to Medicaid Coverage' (Nov. 16, 2026)"
+      page: "info.nystateofhealth.ny.gov/stay-covered"

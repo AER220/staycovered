@@ -49,7 +49,7 @@ SAFE_FALLBACK_EN = (
 SAFE_FALLBACK_ES = (
     "No puedo confirmar eso desde las fuentes oficiales. "
     "Por favor consulte NY State of Health (nystateofhealth.ny.gov) "
-    "o un navegador, o llame al 1-855-355-5777. "
+    "o un asistente de inscripción (navigator), o llame al 1-855-355-5777. "
     "Esto no es asesoramiento legal."
 )
 
@@ -247,8 +247,13 @@ def check_harm(text: str) -> GuardianResult:
     )
 
 
-def check_groundedness(response: str, chunks: list[Chunk]) -> GuardianResult:
+def check_groundedness(
+    response: str, chunks: list[Chunk], question: str = ""
+) -> GuardianResult:
     """Check whether *response* is grounded in *chunks*.
+
+    *question* is forwarded into the Guardian prompt so the model has full
+    context.  Pass the original user question here.
 
     Returns ``passed=False`` when the answer makes claims not supported by
     the retrieved context.  The caller should then replace the answer with
@@ -272,7 +277,7 @@ def check_groundedness(response: str, chunks: list[Chunk]) -> GuardianResult:
     context_text = "\n\n".join(c.text for c in chunks)
     prompt = _GROUNDEDNESS_PROMPT.format(
         context=context_text,
-        question="[user question]",
+        question=question,
         response=response,
     )
     try:
