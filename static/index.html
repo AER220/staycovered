@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayCovered — NY Medicaid Work Rules</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ================================================================ -->
+  <!-- Header                                                            -->
+  <!-- ================================================================ -->
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title" data-i18n="app_title">StayCovered</h1>
+      <p class="app-subtitle" data-i18n="app_subtitle">
+        Don't lose Medicaid over paperwork.
+      </p>
+
+      <!-- Amber "⚡ backup mode" badge — hidden by default; JS shows it
+           when the LLM fallback fires (backup_mode: true in /api/chat) -->
+      <span id="backup-badge" class="backup-badge" hidden aria-live="polite">
+        ⚡ <span data-i18n="backup_mode">backup mode</span>
+      </span>
+
+      <!-- EN / ES language toggle -->
+      <button id="lang-toggle" class="lang-toggle" aria-label="Switch language">
+        <span id="lang-label">ES</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================================================================ -->
+  <!-- Tab navigation                                                    -->
+  <!-- ================================================================ -->
+  <nav class="tab-nav" role="tablist">
+    <button
+      class="tab-btn active"
+      role="tab"
+      aria-selected="true"
+      aria-controls="panel-chat"
+      data-tab="chat"
+      data-i18n="tab_chat"
+    >Chat</button>
+
+    <button
+      class="tab-btn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-exempt"
+      data-tab="exempt"
+      data-i18n="tab_exempt"
+    >Exemption Checker</button>
+
+    <button
+      class="tab-btn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-tracker"
+      data-tab="tracker"
+      data-i18n="tab_tracker"
+    >Hours Tracker</button>
+  </nav>
+
+  <!-- ================================================================ -->
+  <!-- Tab panels                                                        -->
+  <!-- ================================================================ -->
+  <main class="panels">
+
+    <!-- Chat panel -->
+    <section id="panel-chat" class="panel" role="tabpanel" aria-labelledby="">
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only" data-i18n="chat_placeholder">
+          Ask a question about NY Medicaid work rules
+        </label>
+        <input
+          id="chat-input"
+          type="text"
+          class="chat-input"
+          data-i18n-placeholder="chat_placeholder"
+          placeholder="Ask a question about NY Medicaid work rules…"
+          required
+        />
+        <button type="submit" class="send-btn" data-i18n="send_btn">Send</button>
+      </form>
+    </section>
+
+    <!-- Exemption Checker panel -->
+    <section id="panel-exempt" class="panel hidden" role="tabpanel">
+      <p class="panel-intro" data-i18n="exempt_intro">
+        Answer a few questions to find out if you qualify for a work-rule exemption.
+      </p>
+      <div id="exempt-form-container"></div>
+    </section>
+
+    <!-- Hours Tracker panel -->
+    <section id="panel-tracker" class="panel hidden" role="tabpanel">
+      <p class="panel-intro" data-i18n="tracker_intro">
+        Log your community-engagement hours and download a calendar reminder.
+      </p>
+      <div id="tracker-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================ -->
+  <!-- Scripts                                                           -->
+  <!-- ================================================================ -->
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
