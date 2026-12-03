@@ -17,12 +17,20 @@ RUN uv pip install --system --no-cache \
     ibm-watsonx-ai \
     sentence-transformers
 
-# Copy application source
-COPY src/ ./src/
-COPY static/ ./static/
-COPY data/ ./data/
+RUN useradd -m -u 1000 user
 
-# Expose the port uvicorn will listen on
+COPY --chown=user src/ ./src/
+COPY --chown=user static/ ./static/
+COPY --chown=user data/ ./data/
+
+RUN mkdir -p /tmp/hf-cache /tmp/matplotlib \
+    && chown -R user:user /app /tmp/hf-cache /tmp/matplotlib
+
+USER user
+ENV HF_HOME=/tmp/hf-cache
+ENV MPLCONFIGDIR=/tmp/matplotlib
+ENV HOME=/tmp
+
 EXPOSE 7860
 
 # Health check
