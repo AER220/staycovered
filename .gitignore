@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Guardian audit log (contains hashed queries - not for version control)
+logs/
