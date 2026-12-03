@@ -22,17 +22,17 @@
 # Any not_sure answer is recorded and the result tells the user to ask
 # a navigator about those specific questions.
 
-version: "1.2"
+version: "1.3"
 
 not_exempt_note_en: >
   Note: being enrolled in an educational program at least half-time
-  can count as meeting the monthly 80-hour requirement — it is not
+  can count as meeting the monthly 80-hour requirement. It is not
   an exemption from the requirement. (PL 119-21 §1902(xx)(2)(D),
   139 Stat. 307.)
 
 not_exempt_note_es: >
   Nota: estar inscrito/a en un programa educativo al menos a medio tiempo
-  puede contar para cumplir el requisito mensual de 80 horas — no es
+  puede contar para cumplir el requisito mensual de 80 horas. No es
   una exención del requisito. (PL 119-21 §1902(xx)(2)(D),
   139 Stat. 307.)
 
@@ -57,13 +57,10 @@ categories:
       NY State of Health indica que "embarazada, o estuvo embarazada en los
       últimos 12 meses" es una excepción a la regla.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation
-      from a doctor or midwife confirming your pregnancy or recent birth
-      is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta documentación de un
-      médico o partera que confirme su embarazo o parto reciente.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(IX), 139 Stat. 313"
@@ -91,12 +88,10 @@ categories:
       cubre a quienes tienen menos de 19 años. NY State of Health también
       indica que "18 años o menos" es una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Proof of age
-      such as a birth certificate, state ID, or passport is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta prueba de edad como
-      acta de nacimiento, identificación estatal o pasaporte.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(3)(A)(i)(II)(aa), 139 Stat. 308"
@@ -114,19 +109,17 @@ categories:
     exempt: true
     explanation_en: >
       People who are 65 years old or older are not required to meet the
-      work requirement. The requirement applies only to adults ages 19–64.
+      work requirement. The requirement applies only to adults ages 19-64.
       NY State of Health lists "65 years old or older" as an exception.
     explanation_es: >
       Las personas de 65 años o más no están obligadas a cumplir el
       requisito de trabajo. El requisito se aplica solo a adultos de 19 a 64 años.
       NY State of Health indica que "65 años o más" es una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Proof of age
-      such as a birth certificate, state ID, or passport is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta prueba de edad como
-      acta de nacimiento, identificación estatal o pasaporte.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(i)(II)(bb), 139 Stat. 311-312"
@@ -182,13 +175,10 @@ categories:
       una condición de salud física, mental, adicción o uso de sustancias que
       dificulta trabajar.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation
-      from a licensed medical or mental health professional describing your
-      condition is typically required.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se requiere documentación de un
-      profesional médico o de salud mental con licencia.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(V), 139 Stat. 312-313"
@@ -224,13 +214,10 @@ categories:
       "con derecho a, o inscrito/a en Medicare Parte A o Parte B"
       es una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Your Medicare
-      card or a letter from Social Security showing your Medicare
-      enrollment is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta su tarjeta de
-      Medicare o una carta del Seguro Social que muestre su inscripción.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(3)(A)(i)(II)(bb), 139 Stat. 308"
@@ -266,14 +253,10 @@ categories:
       NY State of Health indica que ser "indígena americano o nativo de
       Alaska" es una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Tribal enrollment
-      card, Certificate of Degree of Indian Blood (CDIB), or documentation
-      of Indian Health Service eligibility is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta tarjeta de inscripción
-      tribal, Certificado de Grado de Sangre Indígena (CDIB), o documentación
-      de elegibilidad para el Servicio de Salud Indígena.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: >
@@ -304,13 +287,10 @@ categories:
       persona con discapacidad, no está obligado/a a cumplir el requisito
       de trabajo. NY State of Health usa la frase "un niño/a menor de 14."
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documents such
-      as a birth certificate, custody order, or a letter from a doctor for
-      the person with a disability are typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta un acta de nacimiento,
-      orden de custodia, o carta del médico de la persona con discapacidad.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(III), 139 Stat. 312"
@@ -336,14 +316,10 @@ categories:
       indica que "un/a veterano/a con una discapacidad total" es una
       excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Your VA disability
-      rating letter showing a total (100%) rating from the Department of
-      Veterans Affairs is typically required.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se requiere la carta del
-      Departamento de Asuntos de Veteranos que muestre una calificación
-      de discapacidad total.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(IV), 139 Stat. 312"
@@ -364,7 +340,7 @@ categories:
     explanation_en: >
       A person who is in a SNAP household and is subject to SNAP work
       requirements is not required to separately meet the Medicaid work
-      requirement. Having SNAP alone is not enough — you must also be
+      requirement. Having SNAP alone is not enough. You must also be
       subject to SNAP work requirements. NY State of Health lists
       "In a Supplemental Nutrition Assistance Program (SNAP) household,
       and subject to SNAP work requirements" as an exception.
@@ -372,18 +348,14 @@ categories:
       Una persona que está en un hogar con SNAP y está sujeta a los
       requisitos de trabajo de SNAP no está obligada a cumplir
       separadamente el requisito de trabajo de Medicaid. Tener SNAP
-      solo no es suficiente — también debe estar sujeto/a a los
+      solo no es suficiente. También debe estar sujeto/a a los
       requisitos de trabajo de SNAP. NY State of Health indica esta
       condición como una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation
-      showing your SNAP enrollment and that you are subject to SNAP work
-      requirements may be needed.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Es posible que necesite documentación de
-      su inscripción en SNAP y de que está sujeto/a a sus requisitos de
-      trabajo.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(VI)(bb), 139 Stat. 312"
@@ -418,14 +390,10 @@ categories:
       deben cumplirse. NY State of Health indica esta combinación como una
       excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation of
-      PA/CA enrollment, the child's information, and evidence of meeting
-      PA/CA work requirements may be needed.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Es posible que necesite documentación de
-      su inscripción en PA/CA, información del niño/a, y evidencia de
-      cumplimiento de los requisitos de trabajo de PA/CA.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(VI)(aa) (SSA section 407), 139 Stat. 312"
@@ -456,12 +424,10 @@ categories:
       NY State of Health indica "recibiendo tratamiento por adicción a drogas
       o alcohol" como una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. An enrollment
-      letter or documentation from your treatment program is typically accepted.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Generalmente se acepta una carta de
-      inscripción o documentación de su programa de tratamiento.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: "PL 119-21 §1902(xx)(9)(A)(ii)(VII), 139 Stat. 313"
@@ -484,7 +450,7 @@ categories:
       specified excluded individual under §1902(xx)(9)(A)(ii)(VIII).
       In addition, the mandatory exception at §1902(xx)(3)(A)(ii) covers
       any month in which an individual was an inmate at any point during the
-      3-month period ending on the first day of that month — meaning release
+      3-month period ending on the first day of that month, meaning release
       within the last 3 months also qualifies. NY State of Health lists
       "Currently in jail or prison, or released in the last 3 months" as
       an exception.
@@ -493,16 +459,14 @@ categories:
       es un individuo excluido específico bajo §1902(xx)(9)(A)(ii)(VIII).
       Además, la excepción obligatoria en §1902(xx)(3)(A)(ii) cubre cualquier
       mes en que el individuo fue recluso en algún momento durante los
-      3 meses anteriores — lo que significa que la liberación en los últimos
+      3 meses anteriores, lo que significa que la liberación en los últimos
       3 meses también califica. NY State of Health indica "actualmente en la
       cárcel o prisión, o liberado en los últimos 3 meses" como una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation of
-      incarceration or release date (such as a release letter) may be needed.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Es posible que necesite documentación del
-      encarcelamiento o la fecha de liberación (como una carta de liberación).
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: >
@@ -565,12 +529,10 @@ categories:
       §1902(xx)(9)(A)(ii)(I). NY State of Health indica "menor de 26 y
       que salió del cuidado de crianza" como una excepción.
     what_to_bring_en: >
-      Ask your county or a navigator what proof they need. Documentation of
-      your age and your former foster care status may be needed.
+      Ask your county or a navigator what proof they need.
     what_to_bring_es: >
       Pregúntele a su condado o a un asistente de inscripción (navigator)
-      qué documentos necesitan. Es posible que necesite documentación de
-      su edad y su estado anterior en cuidado de crianza.
+      qué documentos necesitan.
     source:
       source_id: plaw-119-21
       section: >

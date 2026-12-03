@@ -447,9 +447,14 @@ class TestExactSourceCitations:
         categories, _, _ = _load_rules()
         cat = next(c for c in categories if c["id"] == "inmate_or_released")
         combined = _all_source_text(cat)
-        assert "139 Stat. 312;" in combined or "139 Stat. 312\n" in combined or (
-            "139 Stat. 312" in combined and "139 Stat. 312-313" not in combined
-        ), f"inmate_or_released must cite 139 Stat. 312 (not 312-313); got: {combined!r}"
+        assert (
+            "139 Stat. 312;" in combined
+            or "139 Stat. 312\n" in combined
+            or ("139 Stat. 312" in combined and "139 Stat. 312-313" not in combined)
+        ), (
+            "inmate_or_released must cite 139 Stat. 312 (not 312-313); "
+            f"got: {combined!r}"
+        )
         assert "312-313" not in combined, (
             f"inmate_or_released must not cite 139 Stat. 312-313; got: {combined!r}"
         )
@@ -489,6 +494,116 @@ class TestCaregiverWording:
         cat = next(c for c in categories if c["id"] == "caregiver_child_or_disabled")
         q = cat["question_en"].lower()
         assert "under 14" in q, "caregiver question_en must use NY wording 'under 14'"
+
+
+# ---------------------------------------------------------------------------
+# what_to_bring content tests
+# ---------------------------------------------------------------------------
+
+_EXPECTED_WTB_EN = "Ask your county or a navigator what proof they need."
+_EXPECTED_WTB_ES = (
+    "Pregúntele a su condado o a un asistente de inscripción (navigator)\n"
+    "qué documentos necesitan.\n"
+)
+
+
+class TestWhatToBringContent:
+    """Every what_to_bring field must be exactly the generic sentence."""
+
+    @pytest.mark.parametrize("cat_id", _ALL_IDS)
+    def test_what_to_bring_en_is_generic(self, cat_id: str) -> None:
+        """what_to_bring_en must be exactly the standard English sentence."""
+        categories, _, _ = _load_rules()
+        cat = next(c for c in categories if c["id"] == cat_id)
+        actual = cat["what_to_bring_en"].strip()
+        assert actual == _EXPECTED_WTB_EN.strip(), (
+            f"what_to_bring_en for '{cat_id}' must be exactly "
+            f"{_EXPECTED_WTB_EN!r}; got {actual!r}"
+        )
+
+    @pytest.mark.parametrize("cat_id", _ALL_IDS)
+    def test_what_to_bring_es_is_generic(self, cat_id: str) -> None:
+        """what_to_bring_es must be exactly the standard Spanish sentence."""
+        categories, _, _ = _load_rules()
+        cat = next(c for c in categories if c["id"] == cat_id)
+        actual = cat["what_to_bring_es"].strip()
+        expected = (
+            "Pregúntele a su condado o a un asistente de inscripción (navigator) "
+            "qué documentos necesitan."
+        )
+        assert actual == expected, (
+            f"what_to_bring_es for '{cat_id}' must be exactly "
+            f"{expected!r}; got {actual!r}"
+        )
+
+
+# ---------------------------------------------------------------------------
+# YAML quality tests: no forbidden strings, no em dashes
+# ---------------------------------------------------------------------------
+
+_USER_FACING_FIELDS = (
+    "question_en",
+    "question_es",
+    "explanation_en",
+    "explanation_es",
+    "what_to_bring_en",
+    "what_to_bring_es",
+)
+
+
+def _all_user_facing_text(categories: list[dict]) -> str:
+    """Concatenate all user-facing string fields across all categories."""
+    parts = []
+    for cat in categories:
+        for field in _USER_FACING_FIELDS:
+            parts.append(cat.get(field, ""))
+    return "\n".join(parts)
+
+
+class TestYamlQuality:
+    """The YAML must not contain forbidden strings or em dashes."""
+
+    def test_no_100_percent_in_yaml(self) -> None:
+        """'100%' must not appear anywhere in the YAML (vet is 'rated as total')."""
+        categories, note_en, note_es = _load_rules()
+        combined = _all_user_facing_text(categories) + note_en + note_es
+        assert "100%" not in combined, "YAML must not contain '100%'"
+
+    def test_no_cdib_in_yaml(self) -> None:
+        """'CDIB' must not appear in what_to_bring fields."""
+        categories, note_en, note_es = _load_rules()
+        combined = _all_user_facing_text(categories) + note_en + note_es
+        assert "CDIB" not in combined, "YAML must not contain 'CDIB'"
+
+    def test_no_typically_accepted_in_yaml(self) -> None:
+        """'typically accepted' must not appear in what_to_bring fields."""
+        categories, note_en, note_es = _load_rules()
+        combined = _all_user_facing_text(categories) + note_en + note_es
+        assert "typically accepted" not in combined, (
+            "YAML must not contain 'typically accepted'"
+        )
+
+    def test_no_typically_required_in_yaml(self) -> None:
+        """'typically required' must not appear in what_to_bring fields."""
+        categories, note_en, note_es = _load_rules()
+        combined = _all_user_facing_text(categories) + note_en + note_es
+        assert "typically required" not in combined, (
+            "YAML must not contain 'typically required'"
+        )
+
+    def test_no_em_dash_in_user_facing_fields(self) -> None:
+        """Em dash (U+2014) must not appear in any user-facing YAML string."""
+        categories, note_en, note_es = _load_rules()
+        combined = _all_user_facing_text(categories) + note_en + note_es
+        assert "\u2014" not in combined, (
+            "User-facing YAML strings must not contain an em dash (—)"
+        )
+
+    def test_no_em_dash_in_not_exempt_notes(self) -> None:
+        """Em dash must not appear in not_exempt_note_en or not_exempt_note_es."""
+        _, note_en, note_es = _load_rules()
+        assert "\u2014" not in note_en, "not_exempt_note_en must not contain an em dash"
+        assert "\u2014" not in note_es, "not_exempt_note_es must not contain an em dash"
 
 
 # ---------------------------------------------------------------------------
