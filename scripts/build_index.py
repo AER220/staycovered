@@ -2,7 +2,8 @@
 
 Usage::
 
-    python scripts/build_index.py [--sources data/sources.yaml] [--chroma data/chroma_db]
+    python scripts/build_index.py \
+        [--sources data/sources.yaml] [--chroma data/chroma_db]
 
 Reads sources.yaml, parses every source with Docling, chunks and embeds with
 ibm-granite/granite-embedding-278m-multilingual, stores in ChromaDB, and
@@ -15,7 +16,7 @@ import argparse
 import json
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -25,7 +26,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from src.ingest.ingest import load_sources, ingest_sources  # noqa: E402
+from src.ingest.ingest import ingest_sources, load_sources  # noqa: E402
 
 logging.basicConfig(
     level=logging.INFO,
@@ -81,7 +82,7 @@ def main() -> None:
 
     # ----- write manifest -----
     manifest = {
-        "date_built": datetime.now(tz=timezone.utc).isoformat(),
+        "date_built": datetime.now(tz=UTC).isoformat(),
         "embed_model": "ibm-granite/granite-embedding-278m-multilingual",
         "chroma_collection": "staycovered",
         "total_chunks": total,

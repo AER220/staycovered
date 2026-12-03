@@ -1,0 +1,170 @@
+"""src/rag/retriever.py — Chroma-backed RAG retriever.
+
+Loads the pre-built Chroma collection once at import time (read-only).
+Exposes ``retrieve(query, top_k)`` which returns a list of Chunk objects.
+
+Each Chunk carries: text, source_id, title, url, page, section.
+
+When the query language is Spanish the retriever also ensures the Spanish
+source (nysoh-fact-sheet-es) is included in the results when present in the
+collection, supplementing (not replacing) the semantic results.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import Any
+
+from chromadb import PersistentClient
+from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+
+from src.config import settings
+
+logger = logging.getLogger(__name__)
+
+# The collection name used by the ingest pipeline.
+_COLLECTION_NAME = "staycovered"
+# Source ID of the dedicated Spanish-language document.
+_SPANISH_SOURCE_ID = "nysoh-fact-sheet-es"
+
+# Simple heuristics to detect Spanish queries without an NLP dependency.
+_ES_STOPWORDS = frozenset(
+    [
+        "qué",
+        "que",
+        "cómo",
+        "como",
+        "cuándo",
+        "cuando",
+        "dónde",
+        "donde",
+        "quién",
+        "quien",
+        "cuál",
+        "cual",
+        "cuánto",
+        "cuanto",
+        "necesito",
+        "tengo",
+        "puedo",
+        "debo",
+        "trabajo",
+        "horas",
+        "medicaid",
+        "cobertura",
+        "requisito",
+        "exención",
+        "renovar",
+        "para",
+        "con",
+        "sin",
+        "una",
+        "uno",
+        "las",
+        "los",
+        "del",
+        "por",
+        "está",
+        "estoy",
+        "mi",
+        "mis",
+        "más",
+        "también",
+        "años",
+        "mes",
+    ]
+)
+
+
+def _is_spanish(text: str) -> bool:
+    """Return True if the text appears to be Spanish."""
+    tokens = set(text.lower().split())
+    return bool(tokens & _ES_STOPWORDS)
+
+
+@dataclass
+class Chunk:
+    """A single retrieved chunk with its metadata."""
+
+    text: str
+    source_id: str
+    title: str
+    url: str
+    page: str  # "5" or "10,11" or "" for web pages
+    section: str
+
+
+@lru_cache(maxsize=1)
+def _get_collection() -> Any:
+    """Load the Chroma collection once and cache it for the process lifetime."""
+    ef = SentenceTransformerEmbeddingFunction(
+        model_name="ibm-granite/granite-embedding-278m-multilingual"
+    )
+    client = PersistentClient(path=settings.CHROMA_PATH)
+    collection = client.get_collection(name=_COLLECTION_NAME, embedding_function=ef)
+    logger.info(
+        "Chroma collection '%s' loaded from '%s' (%d items)",
+        _COLLECTION_NAME,
+        settings.CHROMA_PATH,
+        collection.count(),
+    )
+    return collection
+
+
+def _metadata_to_chunk(text: str, meta: dict[str, Any]) -> Chunk:
+    return Chunk(
+        text=text,
+        source_id=meta.get("source_id", ""),
+        title=meta.get("title", ""),
+        url=meta.get("url", ""),
+        page=meta.get("page", ""),
+        section=meta.get("section", ""),
+    )
+
+
+def retrieve(query: str, top_k: int | None = None) -> list[Chunk]:
+    """Query the Chroma collection and return up to *top_k* Chunk objects.
+
+    When the query appears to be in Spanish, the retriever also fetches the
+    top-1 chunk from the dedicated Spanish source (nysoh-fact-sheet-es) and
+    inserts it at the front of the results (deduplicated by source_id position).
+    """
+    if top_k is None:
+        top_k = settings.TOP_K
+
+    collection = _get_collection()
+    result = collection.query(
+        query_texts=[query],
+        n_results=top_k,
+        include=["documents", "metadatas"],
+    )
+
+    documents: list[str] = result["documents"][0]
+    metadatas: list[dict[str, Any]] = result["metadatas"][0]
+
+    chunks: list[Chunk] = [
+        _metadata_to_chunk(doc, meta) for doc, meta in zip(documents, metadatas)
+    ]
+
+    # For Spanish queries, also pull the top Spanish-source chunk.
+    if _is_spanish(query):
+        es_result = collection.query(
+            query_texts=[query],
+            n_results=1,
+            where={"source_id": {"$eq": _SPANISH_SOURCE_ID}},
+            include=["documents", "metadatas"],
+        )
+        es_docs: list[str] = es_result.get("documents", [[]])[0]
+        es_metas: list[dict[str, Any]] = es_result.get("metadatas", [[]])[0]
+        if es_docs:
+            es_chunk = _metadata_to_chunk(es_docs[0], es_metas[0])
+            # Prepend only if not already the first result from that source.
+            already_present = any(c.source_id == _SPANISH_SOURCE_ID for c in chunks)
+            if not already_present:
+                chunks = [es_chunk] + chunks
+                # Trim to top_k to keep the result set bounded.
+                chunks = chunks[:top_k]
+
+    return chunks

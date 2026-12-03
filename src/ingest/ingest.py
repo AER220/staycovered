@@ -159,7 +159,9 @@ def _convert_source(
         if spec.local_path:
             logger.warning("Docling failed for %s: %s", spec.id, exc)
         else:
-            logger.warning("Failed to fetch/convert %s (%s): %s", spec.id, spec.url, exc)
+            logger.warning(
+                "Failed to fetch/convert %s (%s): %s", spec.id, spec.url, exc
+            )
         return None
 
 
@@ -248,7 +250,10 @@ def write_to_chroma(
     """Upsert chunk records into an existing ChromaDB collection."""
     for batch_start in range(0, len(records), CHROMA_BATCH_SIZE):
         batch = records[batch_start : batch_start + CHROMA_BATCH_SIZE]
-        ids = [_chunk_id(r["metadata"]["source_id"], batch_start + i) for i, r in enumerate(batch)]
+        ids = [
+            _chunk_id(r["metadata"]["source_id"], batch_start + i)
+            for i, r in enumerate(batch)
+        ]
         texts = [r["text"] for r in batch]
         metadatas = [r["metadata"] for r in batch]
         collection.upsert(ids=ids, documents=texts, metadatas=metadatas)

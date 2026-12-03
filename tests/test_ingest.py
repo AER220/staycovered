@@ -24,7 +24,6 @@ from src.ingest.ingest import (
     load_sources,
 )
 
-
 # ---------------------------------------------------------------------------
 # Helpers — fake Docling document / chunk objects
 # ---------------------------------------------------------------------------
@@ -38,7 +37,9 @@ def _make_doc_item(page_nos: list[int]) -> SimpleNamespace:
     return SimpleNamespace(prov=[_make_prov(p) for p in page_nos])
 
 
-def _make_chunk(text: str, page_nos: list[int], headings: list[str] | None = None) -> SimpleNamespace:
+def _make_chunk(
+    text: str, page_nos: list[int], headings: list[str] | None = None
+) -> SimpleNamespace:
     """Build a minimal fake DocChunk that chunk_document can consume."""
     meta = SimpleNamespace(
         doc_items=[_make_doc_item(page_nos)],
@@ -49,7 +50,9 @@ def _make_chunk(text: str, page_nos: list[int], headings: list[str] | None = Non
 
 def _make_fake_doc(chunks: list[SimpleNamespace]) -> MagicMock:
     """Return a MagicMock document whose chunker iteration yields the given chunks."""
-    return chunks  # chunk_document calls chunker.chunk(doc), so doc is passed to chunker
+    return (
+        chunks  # chunk_document calls chunker.chunk(doc), so doc is passed to chunker
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -125,7 +128,9 @@ class TestLoadSources:
         assert html_sources, "expected at least one HTML source"
         repo_root = SOURCES_YAML.parent.parent
         for s in html_sources:
-            assert s.local_path is not None, f"{s.id} HTML should have local_path for offline ingest"
+            assert s.local_path is not None, (
+                f"{s.id} HTML should have local_path for offline ingest"
+            )
             path = repo_root / s.local_path
             assert path.exists(), f"{s.id} local_path does not exist: {s.local_path}"
 
@@ -159,7 +164,16 @@ class TestChunkDocument:
         records = self._run_chunk(html_spec, chunks)
         assert len(records) == 1
         meta = records[0]["metadata"]
-        for key in ("source_id", "title", "url", "language", "publisher", "date", "page", "section"):
+        for key in (
+            "source_id",
+            "title",
+            "url",
+            "language",
+            "publisher",
+            "date",
+            "page",
+            "section",
+        ):
             assert key in meta, f"Missing metadata key: {key}"
 
     def test_metadata_values_match_spec(self, html_spec: SourceSpec) -> None:
