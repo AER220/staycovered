@@ -22,6 +22,8 @@ window.I18N = {
     loading: "Thinking…",
     error_generic: "Something went wrong. Please try again.",
     source_label: "Source",
+    disclaimer:
+      "Independent, open-source helper. Not affiliated with New York State or NY State of Health.",
   },
   es: {
     app_title: "StayCovered",
@@ -39,5 +41,7 @@ window.I18N = {
     loading: "Pensando…",
     error_generic: "Algo salió mal. Por favor, inténtalo de nuevo.",
     source_label: "Fuente",
+    disclaimer:
+      "Herramienta independiente de código abierto. No está afiliada al Estado de Nueva York ni a NY State of Health.",
   },
 };

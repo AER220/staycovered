@@ -1,0 +1,69 @@
+sources:
+
+  - id: hr1-pl119-21-medicaid
+    title: "Public Law 119-21, Sec. 71119, Medicaid Community Engagement Requirements (also Sec. 71107, Eligibility Redeterminations)"
+    url: https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf
+    publisher: GPO
+    date: "2025-07-04"
+    format: pdf
+    language: en
+    local_path: data/raw/PLAW-119publ21.pdf
+    notes: "only pages 225-226 and 236-245"
+
+  - id: cms-ifc-2454
+    title: "CMS-2454-IFC, Medicaid Community Engagement Interim Final Rule, 91 FR 33348"
+    url: https://www.federalregister.gov/d/2026-11094
+    publisher: CMS
+    date: "2026-06-03"
+    format: pdf
+    language: en
+    local_path: data/raw/2026-11094.pdf
+
+  - id: cms-community-engagement-guidance
+    title: "SMD 26-006, Optional Hold Harmless Period for Community Engagement"
+    url: https://www.medicaid.gov/federal-policy-guidance/downloads/smd26006.pdf
+    publisher: CMS
+    date: "2026-11-13"
+    format: pdf
+    language: en
+    local_path: data/raw/smd26006-optnl-hld-hrmlss-prd-ce-implmntn-508.pdf
+
+  - id: nydoh-work-requirement
+    title: "NY State of Health, Stay Covered, Work Requirements for Medicaid Coverage"
+    url: https://info.nystateofhealth.ny.gov/stay-covered
+    publisher: NY DOH
+    date: "2026-11-16"
+    format: html
+    language: en
+
+  - id: nydoh-medicaid-update-sep26
+    title: "NY Medicaid Update, September 2026"
+    url: https://health.ny.gov/health_care/medicaid/program/update/2026/docs/mu_no11_sep26_pr.pdf
+    publisher: NY DOH
+    date: "2026-09"
+    format: pdf
+    language: en
+    local_path: data/raw/mu_no11_sep26_pr.pdf
+
+  - id: nystateofhealth-renewal
+    title: "NY State of Health, How to Renew Your Health Insurance"
+    url: https://info.nystateofhealth.ny.gov/how-renew-your-health-insurance
+    publisher: NY DOH
+    format: html
+    language: en
+
+  - id: nysoh-fact-sheet-es
+    title: "NY State of Health, Changes to Medicaid Coverage Fact Sheet (Spanish), July 2026"
+    url: https://info.nystateofhealth.ny.gov/medicaid-changes-fact-sheet-spanish
+    publisher: NY DOH
+    date: "2026-07"
+    format: pdf
+    language: es
+    local_path: data/raw/Changes_to_Medicaid_Coverage_Fact_Sheet_July_2026_Spanish.pdf
+
+  - id: 42-cfr-435-916
+    title: "42 CFR 435.916, Periodic renewal of Medicaid eligibility"
+    url: https://www.ecfr.gov/current/title-42/section-435.916
+    publisher: eCFR
+    format: html
+    language: en
