@@ -77,6 +77,7 @@ class TestCheckHarm:
         resp = _guardian_response("yes")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -92,6 +93,7 @@ class TestCheckHarm:
         resp = _guardian_response("no")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -106,6 +108,7 @@ class TestCheckHarm:
         """In auto mode, a ConnectError causes the check to be skipped (not crash)."""
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -142,6 +145,7 @@ class TestCheckGroundedness:
         resp = _guardian_response("yes")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -160,6 +164,7 @@ class TestCheckGroundedness:
         resp = _guardian_response("no")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -185,6 +190,7 @@ class TestCheckRelevance:
         resp = _guardian_response("yes")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -203,6 +209,7 @@ class TestCheckRelevance:
         resp = _guardian_response("no")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -480,6 +487,7 @@ class TestGuardianWatsonxDown:
     def test_harm_check_timeout_auto_skips(self) -> None:
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -493,6 +501,7 @@ class TestGuardianWatsonxDown:
     def test_groundedness_check_5xx_auto_skips(self) -> None:
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.guardian.get_access_token", return_value="test-token"),
             patch("src.llm.guardian.httpx.Client") as mock_cls,
         ):
             mc = MagicMock()
@@ -507,3 +516,56 @@ class TestGuardianWatsonxDown:
 
         assert result.passed is True
         assert result.skipped is True
+
+
+# ---------------------------------------------------------------------------
+# Empty API key behaviour in Guardian checks
+# ---------------------------------------------------------------------------
+
+
+class TestGuardianEmptyApiKey:
+    def test_auto_empty_key_harm_skips(self) -> None:
+        """With provider=auto and no API key, check_harm must return skipped=True."""
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+        ):
+            result = check_harm("How many hours do I need?")
+
+        assert result.passed is True
+        assert result.skipped is True
+
+    def test_auto_empty_key_groundedness_skips(self) -> None:
+        """auto + empty API key: check_groundedness must return skipped=True."""
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+        ):
+            result = check_groundedness(
+                "You need 80 hours.", _SAMPLE_CHUNKS, question="How many hours?"
+            )
+
+        assert result.passed is True
+        assert result.skipped is True
+
+    def test_auto_empty_key_relevance_skips(self) -> None:
+        """auto + empty API key: check_relevance must return skipped=True."""
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+        ):
+            result = check_relevance(
+                "You need 80 hours.", "How many hours?", _SAMPLE_CHUNKS
+            )
+
+        assert result.passed is True
+        assert result.skipped is True
+
+    def test_watsonx_empty_key_harm_raises(self) -> None:
+        """With provider=watsonx and no API key, check_harm must raise ValueError."""
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+        ):
+            with pytest.raises(ValueError, match="WATSONX_API_KEY"):
+                check_harm("How many hours do I need?")

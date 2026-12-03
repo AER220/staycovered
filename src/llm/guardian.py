@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING
 import httpx
 
 from src.config import settings
+from src.llm.iam import get_access_token
 
 if TYPE_CHECKING:
     from src.rag.retriever import Chunk
@@ -141,7 +142,7 @@ def _call_guardian(prompt: str) -> dict:
     url = _GUARDIAN_URL_TEMPLATE.format(base=settings.WATSONX_URL)
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {settings.WATSONX_API_KEY}",
+        "Authorization": f"Bearer {get_access_token()}",
     }
     payload = {
         "model_id": settings.GUARDIAN_MODEL,
@@ -208,7 +209,9 @@ def check_harm(text: str) -> GuardianResult:
     prompt = _HARM_PROMPT.format(question=text)
     try:
         raw = _call_guardian(prompt)
-    except (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError) as exc:
+    except (
+        httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
+    ) as exc:
         if _should_skip_on_error(provider):
             logger.warning("Guardian harm check skipped (watsonx unreachable): %s", exc)
             _write_log(
@@ -282,7 +285,9 @@ def check_groundedness(
     )
     try:
         raw = _call_guardian(prompt)
-    except (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError) as exc:
+    except (
+        httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
+    ) as exc:
         if _should_skip_on_error(provider):
             logger.warning(
                 "Guardian groundedness check skipped (watsonx unreachable): %s", exc
@@ -351,7 +356,9 @@ def check_relevance(
     prompt = _RELEVANCE_PROMPT.format(context=context_text, question=question)
     try:
         raw = _call_guardian(prompt)
-    except (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError) as exc:
+    except (
+        httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
+    ) as exc:
         if _should_skip_on_error(provider):
             logger.warning(
                 "Guardian relevance check skipped (watsonx unreachable): %s", exc

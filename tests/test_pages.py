@@ -114,7 +114,7 @@ class TestStaticI18nJs:
         # The raw file bytes must contain the escape sequence: \"I'm not sure\"
         assert r"\"I'm not sure\"" in resp.text, (
             "i18n.js must contain the escaped JS string "
-            r'\"I\'m not sure\" (backslash-quoted inside a JS double-quoted string)'
+            r"\"I\'m not sure\" (backslash-quoted inside a JS double-quoted string)"
         )
 
     def test_i18n_js_has_no_mdash_entity(self, client: TestClient) -> None:

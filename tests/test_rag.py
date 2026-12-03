@@ -274,6 +274,7 @@ class TestGenerateWatsonx:
         wx_resp = _make_watsonx_response("You need 80 hours. [SOURCE:cms-ifc-2454]")
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -288,6 +289,7 @@ class TestGenerateWatsonx:
         """When provider=watsonx and the call fails, the exception must propagate."""
         with (
             patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -318,6 +320,7 @@ class TestGenerateAutoFallback:
         wx_resp = _make_watsonx_response("80 hours required. [SOURCE:cms-ifc-2454]")
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -343,6 +346,7 @@ class TestGenerateAutoFallback:
 
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -364,6 +368,7 @@ class TestGenerateAutoFallback:
 
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -385,6 +390,7 @@ class TestGenerateAutoFallback:
 
         with (
             patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.llm.client.get_access_token", return_value="test-token"),
             patch("src.llm.client.httpx.Client") as mock_client_cls,
         ):
             mock_client = MagicMock()
@@ -408,3 +414,43 @@ class TestGenerateResult:
     def test_backup_mode_true(self) -> None:
         r = GenerateResult(text="hello", backup_mode=True)
         assert r.backup_mode is True
+
+
+# ---------------------------------------------------------------------------
+# Empty API key behaviour in generate()
+# ---------------------------------------------------------------------------
+
+
+class TestGenerateEmptyApiKey:
+    def test_auto_empty_key_falls_back_to_ollama(self) -> None:
+        """With provider=auto and no API key, generate() must not POST to IAM,
+        must call Ollama, and must set backup_mode=True."""
+        ol_resp = _make_ollama_response("Fallback answer.")
+
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "auto"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+            patch("src.llm.client.httpx.Client") as mock_client_cls,
+        ):
+            mock_client = MagicMock()
+            mock_client_cls.return_value.__enter__.return_value = mock_client
+            # Only Ollama URL gets called; watsonx URL raises ValueError before POST
+            mock_client.post.return_value = ol_resp
+            result = generate("How many hours?", _SAMPLE_CHUNKS)
+
+        assert result.backup_mode is True
+        assert "Fallback answer" in result.text
+        # Confirm no call was made to the IAM or watsonx URL
+        for call in mock_client.post.call_args_list:
+            url = call[0][0] if call[0] else call.kwargs.get("url", "")
+            assert "iam.cloud.ibm.com" not in url
+            assert "ml.cloud.ibm.com" not in url
+
+    def test_watsonx_empty_key_raises_value_error(self) -> None:
+        """With provider=watsonx and no API key, generate() must raise ValueError."""
+        with (
+            patch("src.config.settings.LLM_PROVIDER", "watsonx"),
+            patch("src.config.settings.WATSONX_API_KEY", ""),
+        ):
+            with pytest.raises(ValueError, match="WATSONX_API_KEY"):
+                generate("How many hours?", _SAMPLE_CHUNKS)

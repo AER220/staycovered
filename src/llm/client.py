@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 import httpx
 
 from src.config import settings
+from src.llm.iam import get_access_token
 from src.rag.retriever import Chunk
 
 logger = logging.getLogger(__name__)
@@ -104,7 +105,7 @@ def _call_watsonx(prompt: str) -> str:
 
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {settings.WATSONX_API_KEY}",
+        "Authorization": f"Bearer {get_access_token()}",
     }
     payload = {
         "model_id": settings.GRANITE_MODEL,
@@ -188,6 +189,7 @@ def generate(prompt: str, context_chunks: list[Chunk]) -> GenerateResult:
         httpx.TimeoutException,
         httpx.ConnectError,
         httpx.HTTPStatusError,
+        ValueError,
     ) as exc:
         logger.warning(
             "watsonx.ai call failed (%s: %s) — retrying with Ollama %s",
