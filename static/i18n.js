@@ -21,6 +21,7 @@ window.I18N = {
       "Log your community-engagement hours and download a calendar reminder.",
     loading: "Thinking…",
     error_generic: "Something went wrong. Please try again.",
+    chat_relevance_notice: "This may not fully answer your question.",
     source_label: "Source",
     disclaimer:
       "Independent, open-source helper. Not affiliated with New York State or NY State of Health.",
@@ -112,6 +113,7 @@ window.I18N = {
       "Registra tus horas de participación comunitaria y descarga un recordatorio de calendario.",
     loading: "Pensando…",
     error_generic: "Algo salió mal. Por favor, inténtalo de nuevo.",
+    chat_relevance_notice: "Es posible que esto no responda completamente su pregunta.",
     source_label: "Fuente",
     disclaimer:
       "Herramienta independiente de código abierto. No está afiliada al Estado de Nueva York ni a NY State of Health.",

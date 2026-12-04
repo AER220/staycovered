@@ -111,6 +111,135 @@
   };
 
   // ------------------------------------------------------------------ //
+  // Chat                                                                //
+  // ------------------------------------------------------------------ //
+  (function () {
+    var form    = document.getElementById("chat-form");
+    var input   = document.getElementById("chat-input");
+    var msgs    = document.getElementById("chat-messages");
+    var sendBtn = form ? form.querySelector("button[type='submit'], .send-btn") : null;
+
+    if (!form || !input || !msgs) { return; }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var question = input.value.trim();
+      if (!question) { return; }
+
+      // Append user bubble
+      var userDiv = document.createElement("div");
+      userDiv.className = "chat-msg chat-msg--user";
+      userDiv.textContent = question;
+      msgs.appendChild(userDiv);
+
+      // Loading line
+      var loadDiv = document.createElement("div");
+      loadDiv.className = "chat-msg chat-msg--loading";
+      loadDiv.textContent = t("loading");
+      msgs.appendChild(loadDiv);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      // Disable send
+      if (sendBtn) { sendBtn.disabled = true; }
+      input.value = "";
+
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question, lang: currentLang }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || typeof data.answer !== "string") {
+              throw new Error("chat failed");
+            }
+            return data;
+          });
+        })
+        .then(function (data) {
+          msgs.removeChild(loadDiv);
+
+          // Assistant answer bubble
+          var ansDiv = document.createElement("div");
+          ansDiv.className = "chat-msg chat-msg--assistant";
+
+          // Answer text — preserve line breaks
+          var answerText = data.answer || "";
+          var lines = answerText.split("\n");
+          lines.forEach(function (line, i) {
+            var span = document.createElement("span");
+            span.textContent = line;
+            ansDiv.appendChild(span);
+            if (i < lines.length - 1) {
+              ansDiv.appendChild(document.createElement("br"));
+            }
+          });
+
+          // Citations
+          if (data.citations && data.citations.length > 0) {
+            var citHead = document.createElement("p");
+            citHead.className = "chat-citations-heading";
+            citHead.textContent = t("exempt_sources");
+            ansDiv.appendChild(citHead);
+
+            var citList = document.createElement("ul");
+            citList.className = "citations";
+            data.citations.forEach(function (c) {
+              var li = document.createElement("li");
+              var title = c.title || c.source_id || "";
+              if (c.url && /^https?:\/\//i.test(String(c.url))) {
+                var a = document.createElement("a");
+                a.href = c.url;
+                a.textContent = title;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                li.appendChild(a);
+              } else {
+                li.appendChild(document.createTextNode(title));
+              }
+              if (c.page) {
+                li.appendChild(document.createTextNode(", p. " + c.page));
+              }
+              if (c.section) {
+                li.appendChild(document.createTextNode(", " + c.section));
+              }
+              citList.appendChild(li);
+            });
+            ansDiv.appendChild(citList);
+          }
+
+          // Relevance notice
+          if (data.relevance_notice) {
+            var notice = document.createElement("p");
+            notice.className = "chat-relevance-notice";
+            notice.textContent = t("chat_relevance_notice");
+            ansDiv.appendChild(notice);
+          }
+
+          msgs.appendChild(ansDiv);
+          msgs.scrollTop = msgs.scrollHeight;
+
+          // Backup mode
+          if (window.StayCovered && window.StayCovered.setBackupMode) {
+            window.StayCovered.setBackupMode(data.backup_mode === true);
+          }
+        })
+        .catch(function () {
+          msgs.removeChild(loadDiv);
+          var errDiv = document.createElement("div");
+          errDiv.className = "chat-msg chat-msg--error";
+          errDiv.textContent = t("error_generic");
+          msgs.appendChild(errDiv);
+          msgs.scrollTop = msgs.scrollHeight;
+        })
+        .finally(function () {
+          if (sendBtn) { sendBtn.disabled = false; }
+        });
+    });
+  }());
+
+  // ------------------------------------------------------------------ //
   // Exemption Checker                                                   //
   // ------------------------------------------------------------------ //
 

@@ -178,6 +178,61 @@ body {
   background: #2563be;
 }
 
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Chat messages */
+.chat-msg {
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 90%;
+  word-break: break-word;
+}
+
+.chat-msg--user {
+  background: #3b82d4;
+  color: #ffffff;
+  margin-left: auto;
+  text-align: right;
+}
+
+.chat-msg--assistant {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.chat-msg--loading {
+  color: #57606a;
+  font-style: italic;
+  background: none;
+  padding-left: 0;
+}
+
+.chat-msg--error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+}
+
+.chat-citations-heading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #57606a;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.chat-relevance-notice {
+  font-size: 0.8rem;
+  color: #57606a;
+  margin-top: 0.4rem;
+}
+
 /* ------------------------------------------------------------------ */
 /* Exemption Checker                                                   */
 /* ------------------------------------------------------------------ */

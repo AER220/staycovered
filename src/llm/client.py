@@ -95,6 +95,21 @@ def _build_prompt(question: str, chunks: list[Chunk]) -> str:
 # ---------------------------------------------------------------------------
 
 
+
+_STOP_MARKERS = ("<|user|>", "<|system|>", "<|context|>", "<|assistant|>")
+
+
+def _clean_generated(text: str) -> str:
+    """Cut model output at chat markers so they never reach the user."""
+    t = (text or "").strip()
+    cut = len(t)
+    for marker in _STOP_MARKERS:
+        i = t.find(marker)
+        if i != -1:
+            cut = min(cut, i)
+    return t[:cut].strip()
+
+
 def _call_watsonx(prompt: str) -> str:
     """POST a generation request to watsonx.ai and return the generated text.
 
@@ -124,7 +139,7 @@ def _call_watsonx(prompt: str) -> str:
 
     data = response.json()
     # watsonx.ai returns {"results": [{"generated_text": "..."}]}
-    return data["results"][0]["generated_text"].strip()
+    return _clean_generated(data["results"][0]["generated_text"])
 
 
 # ---------------------------------------------------------------------------
