@@ -15,6 +15,8 @@ window.I18N = {
     tab_tracker: "Hours Tracker",
     chat_placeholder: "Ask a question about NY Medicaid work rules…",
     send_btn: "Send",
+    chat_intro:
+      "Chat explains what the sources say. It does not decide if you are exempt or if you have met the requirement. Use the Exemption Checker in this app and NY State of Health.",
     exempt_intro:
       "Answer a few questions to find out if you qualify for a work-rule exemption.",
     tracker_intro:
@@ -107,6 +109,8 @@ window.I18N = {
     tab_tracker: "Registro de horas",
     chat_placeholder: "Haz una pregunta sobre las reglas laborales de Medicaid en NY…",
     send_btn: "Enviar",
+    chat_intro:
+      "El chat explica lo que dicen las fuentes. No decide si usted califica para una exención o si ha cumplido el requisito. Use el Verificador de exención en esta aplicación y NY State of Health.",
     exempt_intro:
       "Responde unas preguntas para saber si calificas para una exención de las reglas laborales.",
     tracker_intro:

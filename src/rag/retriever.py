@@ -28,6 +28,7 @@ logger = logging.getLogger(__name__)
 _COLLECTION_NAME = "staycovered"
 # Source ID of the dedicated Spanish-language document.
 _SPANISH_SOURCE_ID = "nysoh-fact-sheet-es"
+_NY_SOURCE_ID = "nydoh-work-requirement"
 
 # Simple heuristics to detect Spanish queries without an NLP dependency.
 # Only function/grammar words — no content words shared with English.
@@ -127,6 +128,27 @@ def _metadata_to_chunk(text: str, meta: dict[str, Any]) -> Chunk:
     )
 
 
+def _diverse_chunks(chunks: list[Chunk], top_k: int) -> list[Chunk]:
+    """Keep search order, but do not fill the list with one source.
+
+    Take the first hit from each source first, then fill from the rest,
+    and return at most top_k chunks.
+    """
+    if top_k <= 0:
+        return []
+    first: list[Chunk] = []
+    rest: list[Chunk] = []
+    seen: set[str] = set()
+    for chunk in chunks:
+        sid = chunk.source_id or ""
+        if sid not in seen:
+            seen.add(sid)
+            first.append(chunk)
+        else:
+            rest.append(chunk)
+    return (first + rest)[:top_k]
+
+
 def retrieve(query: str, top_k: int | None = None) -> list[Chunk]:
     """Query the Chroma collection and return up to *top_k* Chunk objects.
 
@@ -138,9 +160,10 @@ def retrieve(query: str, top_k: int | None = None) -> list[Chunk]:
         top_k = settings.TOP_K
 
     collection = _get_collection()
+    fetch_k = min(20, max(top_k, top_k * 4))
     result = collection.query(
         query_texts=[query],
-        n_results=top_k,
+        n_results=fetch_k,
         include=["documents", "metadatas"],
     )
 
@@ -150,6 +173,24 @@ def retrieve(query: str, top_k: int | None = None) -> list[Chunk]:
     chunks: list[Chunk] = [
         _metadata_to_chunk(doc, meta) for doc, meta in zip(documents, metadatas)
     ]
+    chunks = _diverse_chunks(chunks, top_k)
+
+    # This app is for New York. Always include the NY Stay Covered page
+    # when it is missing, so Chat does not describe only the federal rule
+    # as New York's rule.
+    if not any(c.source_id == _NY_SOURCE_ID for c in chunks):
+        ny_result = collection.query(
+            query_texts=[query],
+            n_results=1,
+            where={"source_id": {"$eq": _NY_SOURCE_ID}},
+            include=["documents", "metadatas"],
+        )
+        ny_docs: list[str] = ny_result.get("documents", [[]])[0]
+        ny_metas: list[dict[str, Any]] = ny_result.get("metadatas", [[]])[0]
+        if ny_docs:
+            ny_chunk = _metadata_to_chunk(ny_docs[0], ny_metas[0])
+            chunks = [ny_chunk] + chunks
+            chunks = chunks[:top_k]
 
     # For Spanish queries, also pull the top Spanish-source chunk.
     if _is_spanish(query):
