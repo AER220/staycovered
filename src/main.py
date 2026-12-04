@@ -345,8 +345,8 @@ async def check_exempt(body: CheckExemptRequest) -> JSONResponse:
         question=determination,
     )
 
-    if not ground.passed:
-        # Guardian says the AI rewrote the determination — use YAML text directly
+    if (not ground.passed) or ground.skipped:
+        # Guardian failed or was skipped (model withdrawn) — use YAML text directly
         if result.matched_categories:
             if is_es:
                 ai_explanation = "\n\n".join(
@@ -406,10 +406,11 @@ async def check_exempt(body: CheckExemptRequest) -> JSONResponse:
             "not_sure_ids": result.not_sure_ids,
             "explanation": ai_explanation,
             "not_exempt_note": not_exempt_note,
-            "what_to_bring": [
-                cat.what_to_bring_es if is_es else cat.what_to_bring_en
+            "what_to_bring": list(dict.fromkeys(
+                (cat.what_to_bring_es if is_es else cat.what_to_bring_en).strip()
                 for cat in result.matched_categories
-            ],
+                if (cat.what_to_bring_es if is_es else cat.what_to_bring_en).strip()
+            )),
             "citations": citations,
             "disclaimer": disclaimer,
             "phone": "1-855-355-5777",

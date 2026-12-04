@@ -173,9 +173,19 @@ def _guardian_unavailable(provider: str) -> bool:
     return provider == "ollama"
 
 
-def _should_skip_on_error(provider: str) -> bool:
-    """Return True if a Guardian connection error is non-fatal for this provider."""
-    return provider in ("auto", "ollama")
+def _should_skip_on_error(provider: str, exc: BaseException | None = None) -> bool:
+    """Return True if a Guardian error should not fail the request."""
+    if provider in ("auto", "ollama"):
+        return True
+    # ibm/granite-guardian-3-8b was withdrawn from watsonx on 2026-08-08.
+    if (
+        provider == "watsonx"
+        and isinstance(exc, httpx.HTTPStatusError)
+        and exc.response is not None
+        and exc.response.status_code == 404
+    ):
+        return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +222,7 @@ def check_harm(text: str) -> GuardianResult:
     except (
         httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
     ) as exc:
-        if _should_skip_on_error(provider):
+        if _should_skip_on_error(provider, exc):
             logger.warning("Guardian harm check skipped (watsonx unreachable): %s", exc)
             _write_log(
                 {
@@ -288,7 +298,7 @@ def check_groundedness(
     except (
         httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
     ) as exc:
-        if _should_skip_on_error(provider):
+        if _should_skip_on_error(provider, exc):
             logger.warning(
                 "Guardian groundedness check skipped (watsonx unreachable): %s", exc
             )
@@ -359,7 +369,7 @@ def check_relevance(
     except (
         httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, ValueError
     ) as exc:
-        if _should_skip_on_error(provider):
+        if _should_skip_on_error(provider, exc):
             logger.warning(
                 "Guardian relevance check skipped (watsonx unreachable): %s", exc
             )
